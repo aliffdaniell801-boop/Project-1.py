@@ -1,0 +1,77 @@
+students = []
+
+def menu():
+    print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+    print("1. Add student")
+    print("2. View students")
+    print("3. Search student")
+    print("4. Delete student")
+    print("5. Exit")
+
+
+def add_student():
+    name = input("Nama student: ")
+    age = input("Umur: ")
+    course = input("Course: ")
+
+    student = {
+        "name": name,
+        "age": age,
+        "course": course
+    }
+
+    students.append(student)
+    print("✔ Student berjaya ditambah!")
+
+
+def view_students():
+    if len(students) == 0:
+        print("❌ Tiada data student.")
+        return
+
+    print("\n--- LIST STUDENTS ---")
+    for i, s in enumerate(students):
+        print(i+1, s["name"], "-", s["age"], "-", s["course"])
+
+
+def search_student():
+    name = input("Cari nama student: ")
+
+    for s in students:
+        if s["name"].lower() == name.lower():
+            print("✔ Jumpa student:")
+            print(s)
+            return
+
+    print("❌ Student tak jumpa.")
+
+
+def delete_student():
+    name = input("Nama student nak delete: ")
+
+    for s in students:
+        if s["name"].lower() == name.lower():
+            students.remove(s)
+            print("✔ Student berjaya delete")
+            return
+
+    print("❌ Student tak jumpa.")
+
+
+while True:
+    menu()
+    choice = input("Pilih (1-5): ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        view_students()
+    elif choice == "3":
+        search_student()
+    elif choice == "4":
+        delete_student()
+    elif choice == "5":
+        print("Bye")
+        break
+    else:
+        print("Invalid choice")
